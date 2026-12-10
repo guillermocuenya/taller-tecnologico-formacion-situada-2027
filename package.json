@@ -1,0 +1,17 @@
+{
+  "name": "taller-saber-hacer-tecnologico",
+  "version": "1.0.0",
+  "description": "Plataforma interactiva del taller Saber y hacer tecnológico (Formación Situada 2027)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
