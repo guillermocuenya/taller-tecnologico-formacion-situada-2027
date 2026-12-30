@@ -5,7 +5,7 @@
 **Plataforma interactiva en tiempo real para talleres docentes de Formación Situada 2027 (Córdoba, Argentina)**
 
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?logo=nodedotjs&logoColor=white)
-![Dependencias](https://img.shields.io/badge/dependencias-1-blue)
+![Dependencias](https://img.shields.io/badge/dependencias-2-blue)
 ![Tiempo real](https://img.shields.io/badge/tiempo%20real-SSE-B6F23A)
 ![Deploy](https://img.shields.io/badge/deploy-Railway-0B0D0E?logo=railway&logoColor=white)
 ![Licencia](https://img.shields.io/badge/licencia-privada-lightgrey)
@@ -44,7 +44,7 @@ El recorrido del taller, de 120 minutos, se basa en:
 - **“Llevar a todos acá”**: muestra un aviso en los dispositivos de los participantes para ir al módulo que se está proyectando.
 - **Cronómetro por módulo** y navegación con las flechas ← → del teclado.
 - **Contador de participantes conectados**.
-- **Descarga de evidencias**: informe para guardar en PDF y planilla CSV con todos los aportes.
+- **Descarga de evidencias**: informe en PDF y planilla CSV con todos los aportes, más una opción para imprimir.
 - **Reinicio de datos** para volver a usar la plataforma en otra institución.
 
 ### Para los participantes
@@ -65,7 +65,7 @@ flowchart LR
     S <--> D[("estado.json<br/>volumen /data")]
 ```
 
-- **Servidor:** Node.js nativo (`http`), sin framework. Única dependencia: [`qrcode`](https://www.npmjs.com/package/qrcode).
+- **Servidor:** Node.js nativo (`http`), sin framework. Dependencias: [`qrcode`](https://www.npmjs.com/package/qrcode) y [`pdfkit`](https://www.npmjs.com/package/pdfkit).
 - **Tiempo real:** Server-Sent Events, con envíos agrupados cada 250 ms.
 - **Persistencia:** un archivo JSON en `DATA_DIR`, escrito de forma diferida.
 - **Cliente:** una sola página HTML con CSS y JavaScript propios, sin dependencias.
@@ -76,6 +76,7 @@ flowchart LR
 taller-tecnologico/
 ├── public/
 │   └── index.html      # Plataforma (participantes y coordinador)
+├── informe.js          # Informe de evidencias en PDF
 ├── server.js           # API, tiempo real, QR y persistencia
 ├── package.json
 ├── package-lock.json
@@ -145,6 +146,7 @@ railway domain
 | `/api/ticket` | POST | Ticket de salida anónimo |
 | `/api/mod` | POST | Módulo actual del coordinador (requiere clave) |
 | `/api/export` | POST | Evidencias completas del taller (requiere clave) |
+| `/api/informe` | POST | Informe de evidencias en PDF (requiere clave) |
 | `/api/reset` | POST | Borra todos los datos del taller (requiere clave) |
 
 ## Privacidad y datos

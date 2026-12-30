@@ -4,6 +4,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const QRCode = require('qrcode');
+const informe = require('./informe');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'coordinador';
@@ -144,12 +145,16 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/state') return send(res, 200, view());
     if (p.startsWith('/api/') && req.method === 'POST') {
-      if (p === '/api/export') {
+      if (req.method === 'POST' && (p === '/api/export' || p === '/api/informe')) {
         // Evidencias completas del taller (solo coordinación), sin identificadores de dispositivos
         const d = await body(req);
         if (d.key !== ADMIN_KEY) return send(res, 403, { error: 'clave incorrecta' });
         const v = view();
-        return send(res, 200, { diag: v.diag, diagN: v.diagN, game: v.game, groups: v.groups, prompts: S.prompts, tickets: S.tickets });
+        const datos = { diag: v.diag, diagN: v.diagN, game: v.game, groups: v.groups, prompts: S.prompts, tickets: S.tickets };
+        if (p === '/api/export') return send(res, 200, datos);
+        const pdf = await informe(datos, txt(d.escuela, 120));
+        res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Length': pdf.length, 'Content-Disposition': 'attachment; filename="Evidencias-taller-Formacion-Situada-2027.pdf"', 'Cache-Control': 'no-store' });
+        return res.end(pdf);
       }
       const fn = actions[p.slice(5)];
       if (!fn) return send(res, 404, { error: 'no existe' });
