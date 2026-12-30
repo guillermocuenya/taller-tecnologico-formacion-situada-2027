@@ -36,6 +36,7 @@ El recorrido del taller, de 120 minutos, se basa en:
 | Práctica con IA | 25 min | Armador de prompts en 5 partes, ejemplos de Física, Arte e Inclusión (Lengua y Matemática), lista de revisión | Muro de prompts para copiar y probar |
 | Tercer momento | 30 min | Diseño de una propuesta interdisciplinaria | Muro de propuestas por grupo |
 | Cierre | 10 min | Ticket de salida | Muro de tickets anónimos |
+| IA para profes (opcional) | A demanda | Guía de cinco herramientas gratuitas y doce ejemplos para copiar, fuera y dentro del aula | — |
 
 ### Para el coordinador
 

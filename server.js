@@ -11,7 +11,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'estado.json');
 const PUBLIC = path.join(__dirname, 'public');
 const GROUPS = 12;
-const MODS = ['inicio', 'apertura', 'momento-1', 'momento-2', 'practica-ia', 'momento-3', 'cierre'];
+const MODS = ['inicio', 'apertura', 'momento-1', 'momento-2', 'practica-ia', 'momento-3', 'cierre', 'ia-profes'];
 
 const empty = () => ({ diag: {}, game: {}, groups: {}, prompts: [], tickets: [], mod: 'inicio' });
 let S = empty();
