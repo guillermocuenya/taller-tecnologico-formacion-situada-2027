@@ -87,6 +87,16 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
 .chip.live{cursor:default;color:var(--mute)}.chip.live b{color:var(--ink)}
 .chip.live i{width:8px;height:8px;border-radius:50%;background:var(--coral)}
 .chip.live.ok i{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+#report{display:none}
+@media print{
+@page{margin:16mm}
+html,body{background:#fff!important;color:#111!important}
+body>*:not(#report){display:none!important}
+#report{display:block;font:11pt/1.5 Inter,system-ui,sans-serif;color:#111}
+#report h1{font-size:20pt;color:#111;margin:0 0 4pt}#report h2{font-size:14pt;color:#111;margin:18pt 0 6pt;border-bottom:1px solid #999;break-after:avoid}#report h3{font-size:12pt;color:#111;margin:12pt 0 4pt;break-after:avoid}
+#report p{margin:0 0 5pt;color:#111;white-space:pre-wrap;overflow-wrap:anywhere}#report small{color:#555;font-size:9.5pt}
+#report table{width:100%;border-collapse:collapse;margin:4pt 0}#report th,#report td{border:1px solid #999;padding:4pt 6pt;text-align:left;font-size:10.5pt}
+}
 .adm-only{display:none}body.adm .adm-only{display:inline-flex;align-items:center}body.adm #admqr{display:block}
 .follow{display:none;position:sticky;top:72px;z-index:4;margin:12px auto 0;max-width:1320px;padding:0 max(3vw,16px)}
 .follow.on{display:block}
@@ -154,7 +164,7 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
     <div class="ring"><svg viewBox="0 0 400 400" id="ringsvg" role="img" aria-label="Agenda del taller en un anillo: seis módulos que suman 120 minutos"></svg><div class="core"><b>120</b><span>minutos · 6 módulos</span></div></div>
   </div>
   <div class="pn adm-only" id="admqr">
-    <div class="qr"><img src="/qr.svg" alt="Código QR para entrar a la plataforma"><div><p class="tag">Panel del coordinador</p><h3 style="margin:6px 0 10px">Escaneen para entrar</h3><code id="url"></code><p class="hint" style="margin-top:10px">Cada docente elige su grupo y participa desde el celular o la notebook. Con “Llevar a todos acá” les mostrás un aviso para ir al módulo que estás proyectando.</p><div class="row" style="margin-top:14px"><button class="btn c" id="reset">Borrar datos del taller</button></div></div></div>
+    <div class="qr"><img src="/qr.svg" alt="Código QR para entrar a la plataforma"><div><p class="tag">Panel del coordinador</p><h3 style="margin:6px 0 10px">Escaneen para entrar</h3><code id="url"></code><p class="hint" style="margin-top:10px">Cada docente elige su grupo y participa desde el celular o la notebook. Con “Llevar a todos acá” les mostrás un aviso para ir al módulo que estás proyectando.</p><div style="margin-top:16px"><label for="esc">Escuela (para el informe)</label><input type="text" id="esc" maxlength="120" placeholder="Nombre de la institución"></div><p class="tag" style="margin-top:14px">Descargar evidencias</p><div class="row" style="margin-top:8px"><button class="btn" id="ev-pdf">Informe (PDF)</button><button class="btn" id="ev-csv">Planilla (CSV)</button></div><p class="hint" style="margin-top:8px">El informe abre la ventana de impresión: elegí “Guardar como PDF”. Descargá las evidencias antes de borrar los datos.</p><div class="row" style="margin-top:14px"><button class="btn c" id="reset">Borrar datos del taller</button></div></div></div>
   </div>
   <div class="pn"><p class="quote">“Una práctica educativa potente no es la que usa más tecnología, sino la que toma decisiones pedagógicas conscientes, situadas y fundamentadas.”</p><p class="hint" style="margin-top:10px">Orientaciones Marco de Formación Situada (adaptado)</p></div>
 </section>
@@ -430,12 +440,14 @@ pre .hl{color:var(--lime);background:rgba(182,242,58,.1);display:inline-block;wi
 </main>
 </div>
 
+<div id="report"></div>
+
 <div class="ov" id="join"><form id="jf">
   <p class="kick">Formación Situada 2027 · Saber y hacer tecnológico</p>
   <h2>¡Bienvenida, bienvenido!</h2>
   <p class="hint">Elegí el número de tu grupo de trabajo. Las síntesis y propuestas se comparten con tu grupo.</p>
   <div class="gp" id="gp"></div>
-  <div><label for="jn">Tu nombre (opcional, aparece solo en el muro de prompts)</label><input type="text" id="jn" maxlength="40" autocomplete="given-name"></div>
+  <div><label for="jn">Tu nombre (opcional, aparece junto a tus aportes en los muros y en las evidencias del taller)</label><input type="text" id="jn" maxlength="40" autocomplete="given-name"></div>
   <button class="btn" type="submit">Entrar al taller</button>
 </form></div>
 <div class="ov" id="keyov"><form id="kf">
@@ -643,6 +655,34 @@ else if(!S.g)$('#join').classList.add('on');
 $('#kf').onsubmit=e=>{e.preventDefault();const k=$('#kk').value.trim();api('check',{key:k}).then(()=>{KEY=k;try{sessionStorage.setItem('shtkey',k)}catch(e){}enterAdm()},()=>{$('#kmsg').textContent='Clave incorrecta. Probá de nuevo.'})};
 $('#pull').onclick=e=>api('mod',{key:KEY,mod:M[cur].id}).then(()=>toast(e.target,'Avisado ✓'),()=>toast(e.target,'Error'));
 $('#reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tocá de nuevo para borrar todo';return}api('reset',{key:KEY}).then(()=>{delete b.dataset.sure;toast(b,'Datos borrados ✓')},()=>toast(b,'Error'))};
+/* evidencias */
+$('#esc').value=S.esc||'';$('#esc').addEventListener('input',e=>{S.esc=e.target.value;save()});
+const RN={1:'Revisar una secuencia ya implementada',2:'Potenciar un evento institucional',3:'Enriquecer un proyecto interdisciplinario'};
+const TL=['Ya hacemos','Quiero probar','Me llevo la pregunta'];
+const when=t=>t?new Date(t).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'';
+const gKeys=d=>Object.keys(d.groups).filter(g=>d.groups[g].rec||['sint','prop'].some(f=>Object.keys(d.groups[g][f]).length)).sort((a,b)=>a-b);
+const buildReport=d=>{
+  const part=(G,f,L)=>Object.keys(L).filter(k=>(G[f][k]||[]).length).map(k=>`<p><b>${L[k]}</b></p>`+G[f][k].map(a=>`<p>${esc(a.v)}${a.n?` <small>— ${esc(a.n)}</small>`:''}</p>`).join('')).join('');
+  const none='<p>Sin registros.</p>',gs=gKeys(d);
+  return `<h1>Evidencias del taller</h1><p><b>Saber y hacer tecnológico</b> · Formación Docente Situada 2027</p><p>Escuela: ${esc(S.esc||'')||'______________________________'}</p><p>Informe generado: ${when(Date.now())}</p>
+  <h2>Autodiagnóstico (${d.diagN} ${d.diagN===1?'respuesta':'respuestas'})</h2><table><tr><th>Eje</th><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 3</th></tr>${EJ.map((e,i)=>`<tr><td>${e[0]}</td>${d.diag[i].map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</table>
+  <h2>¿CON, SOBRE o ambas?</h2><table><tr><th>Caso</th><th>CON</th><th>SOBRE</th><th>AMBAS</th></tr>${G.map((g,i)=>`<tr><td>${g[0]}</td><td>${d.game[i].CON}</td><td>${d.game[i].SOBRE}</td><td>${d.game[i].AMBAS}</td></tr>`).join('')}</table>
+  <h2>Trabajo de los grupos</h2>${gs.map(g=>{const x=d.groups[g],a=part(x,'sint',SL),b=part(x,'prop',PL);return `<h3>Grupo ${esc(g)}</h3>${x.rec?`<p><b>Recorrido ${esc(x.rec)}:</b> ${RN[x.rec]}</p>`:''}${a?`<h3>Síntesis</h3>${a}`:''}${b?`<h3>Propuesta interdisciplinaria</h3>${b}`:''}`}).join('')||none}
+  <h2>Prompts compartidos (${d.prompts.length})</h2>${d.prompts.map(p=>`<p><b>Grupo ${esc(p.g)}</b>${p.name?` <small>— ${esc(p.name)}</small>`:''}\n${esc(p.text)}</p>`).join('')||none}
+  <h2>Tickets de salida (${d.tickets.length})</h2>${d.tickets.map((t,i)=>`<h3>Ticket ${i+1}</h3>`+t.k.map((x,j)=>x?`<p><b>${TL[j]}:</b> ${esc(x)}</p>`:'').join('')).join('')||none}`};
+const buildCsv=d=>{
+  const rows=[['Sección','Grupo','Nombre','Campo','Respuesta','Cantidad','Fecha']];
+  EJ.forEach((e,i)=>d.diag[i].forEach((n,j)=>rows.push(['Autodiagnóstico','','',e[0],'Nivel '+(j+1),n,''])));
+  G.forEach((g,i)=>['CON','SOBRE','AMBAS'].forEach(o=>rows.push(['Juego CON/SOBRE','','',g[0],o,d.game[i][o],''])));
+  gKeys(d).forEach(g=>{const x=d.groups[g];if(x.rec)rows.push(['Recorrido',g,'','Recorrido '+x.rec,RN[x.rec],'','']);
+    [['sint','Síntesis',SL],['prop','Propuesta',PL]].forEach(([f,n,L])=>Object.keys(L).forEach(k=>(x[f][k]||[]).forEach(a=>rows.push([n,g,a.n,L[k],a.v,'',when(a.t)]))))});
+  d.prompts.forEach(p=>rows.push(['Prompt',p.g,p.name,'Prompt compartido',p.text,'',when(p.t)]));
+  d.tickets.forEach((t,i)=>t.k.forEach((x,j)=>{if(x)rows.push(['Ticket '+(i+1),'','',TL[j],x,'',when(t.t)])}));
+  /* el apóstrofo evita que la planilla ejecute como fórmula un texto escrito por un participante */
+  const cell=v=>{let t=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  return '\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')};
+$('#ev-pdf').onclick=e=>{const b=e.target;api('export',{key:KEY}).then(d=>{$('#report').innerHTML=buildReport(d);const o=document.title;document.title='Evidencias-taller-Formacion-Situada-2027';window.print();setTimeout(()=>document.title=o,1500)}).catch(()=>toast(b,'No se pudo generar'))};
+$('#ev-csv').onclick=e=>{const b=e.target;api('export',{key:KEY}).then(d=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildCsv(d)],{type:'text/csv;charset=utf-8'}));a.download='Evidencias-taller-Formacion-Situada-2027.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(b,'Descargada ✓')}).catch(()=>toast(b,'No se pudo generar'))};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const box=$('#'+b.dataset.copy);const t=[...box.querySelectorAll('[data-k]')].map(x=>x.closest('div').querySelector('label').textContent+': '+(x.value.trim()||'—')).join('\n');copy(b,t)});
 
 setMod(location.hash.slice(1)||'inicio');

@@ -43,6 +43,7 @@ El recorrido del taller, de 120 minutos, se basa en:
 - **“Llevar a todos acá”**: muestra un aviso en los dispositivos de los participantes para ir al módulo que se está proyectando.
 - **Cronómetro por módulo** y navegación con las flechas ← → del teclado.
 - **Contador de participantes conectados**.
+- **Descarga de evidencias**: informe para guardar en PDF y planilla CSV con todos los aportes.
 - **Reinicio de datos** para volver a usar la plataforma en otra institución.
 
 ### Para los participantes
@@ -142,6 +143,7 @@ railway domain
 | `/api/prompt` | POST | Prompt compartido en el muro |
 | `/api/ticket` | POST | Ticket de salida anónimo |
 | `/api/mod` | POST | Módulo actual del coordinador (requiere clave) |
+| `/api/export` | POST | Evidencias completas del taller (requiere clave) |
 | `/api/reset` | POST | Borra todos los datos del taller (requiere clave) |
 
 ## Privacidad y datos

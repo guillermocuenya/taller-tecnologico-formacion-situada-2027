@@ -144,6 +144,13 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/state') return send(res, 200, view());
     if (p.startsWith('/api/') && req.method === 'POST') {
+      if (p === '/api/export') {
+        // Evidencias completas del taller (solo coordinación), sin identificadores de dispositivos
+        const d = await body(req);
+        if (d.key !== ADMIN_KEY) return send(res, 403, { error: 'clave incorrecta' });
+        const v = view();
+        return send(res, 200, { diag: v.diag, diagN: v.diagN, game: v.game, groups: v.groups, prompts: S.prompts, tickets: S.tickets });
+      }
       const fn = actions[p.slice(5)];
       if (!fn) return send(res, 404, { error: 'no existe' });
       const code = fn(await body(req));
