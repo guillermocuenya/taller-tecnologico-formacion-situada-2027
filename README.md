@@ -4,7 +4,7 @@
 
 **Plataforma interactiva en tiempo real para talleres docentes de Formación Situada 2027 (Córdoba, Argentina)**
 
-![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
 ![Dependencias](https://img.shields.io/badge/dependencias-2-blue)
 ![Tiempo real](https://img.shields.io/badge/tiempo%20real-SSE-B6F23A)
 ![Deploy](https://img.shields.io/badge/deploy-Railway-0B0D0E?logo=railway&logoColor=white)
@@ -85,7 +85,7 @@ taller-tecnologico/
 
 ## Inicio rápido
 
-**Requisitos:** Node.js 18 o superior.
+**Requisitos:** Node.js 22.
 
 ```bash
 git clone https://github.com/guillermocuenya/taller-tecnologico.git

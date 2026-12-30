@@ -4,7 +4,6 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const QRCode = require('qrcode');
-const informe = require('./informe');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'coordinador';
@@ -152,6 +151,7 @@ const server = http.createServer(async (req, res) => {
         const v = view();
         const datos = { diag: v.diag, diagN: v.diagN, game: v.game, groups: v.groups, prompts: S.prompts, tickets: S.tickets };
         if (p === '/api/export') return send(res, 200, datos);
+        const informe = require('./informe'); // se carga al usarlo: una falla acá no detiene el taller
         const pdf = await informe(datos, txt(d.escuela, 120));
         res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Length': pdf.length, 'Content-Disposition': 'attachment; filename="Evidencias-taller-Formacion-Situada-2027.pdf"', 'Cache-Control': 'no-store' });
         return res.end(pdf);
