@@ -170,6 +170,11 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
       return fs.createReadStream(path.join(PUBLIC, 'index.html')).pipe(res);
     }
+    const meme = /^\/memes\/([a-z-]+\.webp)$/.exec(p);
+    if (meme && fs.existsSync(path.join(PUBLIC, 'memes', meme[1]))) {
+      res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' });
+      return fs.createReadStream(path.join(PUBLIC, 'memes', meme[1])).pipe(res);
+    }
     send(res, 404, { error: 'no encontrado' });
   } catch (e) {
     send(res, 400, { error: 'pedido inválido' });

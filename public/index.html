@@ -87,6 +87,12 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
 .chip.live{cursor:default;color:var(--mute)}.chip.live b{color:var(--ink)}
 .chip.live i{width:8px;height:8px;border-radius:50%;background:var(--coral)}
 .chip.live.ok i{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.meme{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center}
+.meme button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;display:block}
+.meme img{display:block;width:100%;height:auto}
+#mbig{border:0;background:none;padding:0;color:inherit}#mbig[open]{display:grid;gap:12px;justify-items:center}#mbig::backdrop{background:rgba(4,8,18,.9)}
+#mbig img{width:min(92vw,80vh,900px);height:auto;border-radius:14px}#mbig .btn{background:var(--pn)}
+@media(max-width:640px){.meme{grid-template-columns:minmax(0,1fr)}}
 #report{display:none}
 @media print{
 @page{margin:16mm}
@@ -166,6 +172,7 @@ body>*:not(#report){display:none!important}
   <div class="pn adm-only" id="admqr">
     <div class="qr"><img src="/qr.svg" alt="Código QR para entrar a la plataforma"><div><p class="tag">Panel del coordinador</p><h3 style="margin:6px 0 10px">Escaneen para entrar</h3><code id="url"></code><p class="hint" style="margin-top:10px">Cada docente elige su grupo y participa desde el celular o la notebook. Con “Llevar a todos acá” les mostrás un aviso para ir al módulo que estás proyectando.</p><div style="margin-top:16px"><label for="esc">Escuela (para el informe)</label><input type="text" id="esc" maxlength="120" placeholder="Nombre de la institución"></div><p class="tag" style="margin-top:14px">Descargar evidencias</p><div class="row" style="margin-top:8px"><button class="btn" id="ev-pdf">Informe (PDF)</button><button class="btn" id="ev-csv">Planilla (CSV)</button></div><p class="hint" style="margin-top:8px">El informe abre la ventana de impresión: elegí “Guardar como PDF”. Descargá las evidencias antes de borrar los datos.</p><div class="row" style="margin-top:14px"><button class="btn c" id="reset">Borrar datos del taller</button></div></div></div>
   </div>
+  <div class="pn meme"><button type="button" data-meme="wifi" aria-label="Ampliar meme"><img src="/memes/wifi.webp" alt="Meme: “Entren todos al link”. Un gato asustado detrás del router. El wifi de la escuela en ese momento." loading="lazy"></button><div><h3>Mientras entran todos</h3><p>Si la página tarda, esperá unos segundos y volvé a cargarla. No hace falta que entren todos a la vez.</p><p class="hint">Tocá la imagen para ampliarla.</p></div></div>
   <div class="pn"><p class="quote">“Una práctica educativa potente no es la que usa más tecnología, sino la que toma decisiones pedagógicas conscientes, situadas y fundamentadas.”</p><p class="hint" style="margin-top:10px">Orientaciones Marco de Formación Situada (adaptado)</p></div>
 </section>
 
@@ -194,6 +201,7 @@ body>*:not(#report){display:none!important}
 </style>
 <section class="mod" id="apertura">
   <div><p class="kick">Apertura · 10 min</p><h2 style="margin-top:8px">Marco de competencias pedagógico-digitales</h2></div>
+  <div class="pn meme"><button type="button" data-meme="docente" aria-label="Ampliar meme"><img src="/memes/docente.webp" alt="Meme: autopercepción docente. “Yo de tecnología no sé nada”, versus la realidad: cuatro grupos en silencio, planilla en Drive, videollamada desde la cocina y arregló la impresora de la secretaría." loading="lazy"></button><div><h3>¿Seguro que no sabés nada?</h3><p>Antes de ubicarte en un nivel, pensá: ¿qué hacés con tecnología todas las semanas sin darte cuenta?</p><p class="hint">Tocá la imagen para ampliarla.</p></div></div>
   <div class="lv">
     <div class="pn"><b>1</b><h3>Alfabetización digital básica</h3><p>Autonomía en dispositivos, información, comunicación, nube y primeros usos de IA con revisión crítica.</p></div>
     <div class="pn"><b>2</b><h3>Uso pedagógico de herramientas</h3><p>Producir y curar recursos con intención pedagógica; primera mirada crítica a algoritmos y plataformas.</p></div>
@@ -234,6 +242,7 @@ body>*:not(#report){display:none!important}
 </style>
 <section class="mod" id="momento-1">
   <div><p class="kick">Primer momento · 20 min</p><h2 style="margin-top:8px">Diagnóstico: lo que ya hacemos</h2><p class="lead" style="margin-top:10px">Partimos de los logros. Visibilizamos experiencias que muchas veces quedan invisibles o poco sistematizadas, con el Marco como norte.</p></div>
+  <div class="pn meme"><button type="button" data-meme="sin-senal" aria-label="Ampliar meme"><img src="/memes/sin-senal.webp" alt="Meme: tres horas preparando la clase. El proyector: “Hoy no, profe”. Un docente se agarra la cabeza frente a una pantalla sin señal." loading="lazy"></button><div><h3>A todos nos pasó</h3><p>¿Qué dificultad con la tecnología se repite en la escuela? ¿Cómo la resuelven?</p><p class="hint">Tocá la imagen para ampliarla.</p></div></div>
   <div class="dims">
     <details open><summary><b>1</b><h3>Identidad y trayectoria</h3></summary><ul><li>¿Qué proyectos incorporan tecnologías digitales?</li><li>¿Cuáles tuvieron continuidad?</li><li>¿Hay espacios de intercambio sobre ellos?</li></ul></details>
     <details><summary><b>2</b><h3>Saberes y competencias</h3></summary><ul><li>¿Cómo usamos las tecnologías para enseñar?</li><li>¿Qué contenidos digitales producimos?</li><li>¿Cómo seleccionamos información?</li><li>¿Cómo trabajamos seguridad, privacidad y ética?</li></ul></details>
@@ -308,6 +317,7 @@ pre .hl{color:var(--lime);background:rgba(182,242,58,.1);display:inline-block;wi
       <button><b>¿Qué resolvemos con tecnología?</b><span>Organizar el tránsito con una barrera automática: una opción, no la única.</span></button>
     </div>
   </div>
+  <div class="pn meme"><button type="button" data-meme="barrera" aria-label="Ampliar meme"><img src="/memes/barrera.webp" alt="Meme: el programa corre sin errores. Un gato con anteojos de sol dice “Ahí bajé. Todo bajo control”. La barrera baja cuando el tren ya pasó." loading="lazy"></button><div><h3>Funciona, pero está mal</h3><p>La computadora hace lo que le escribimos, no lo que quisimos decir. ¿Qué cambiarían para que la barrera baje a tiempo?</p><p class="hint">Tocá la imagen para ampliarla.</p></div></div>
   <div class="pn">
     <div class="row" style="justify-content:space-between;margin-bottom:14px"><h3>Simulador: barrera automática</h3><div class="row"><button class="btn" id="run">▶ Que pase un tren</button></div></div>
     <div class="sim">
@@ -368,6 +378,7 @@ pre .hl{color:var(--lime);background:rgba(182,242,58,.1);display:inline-block;wi
 </style>
 <section class="mod" id="practica-ia">
   <div><p class="kick">Práctica con IA · 25 min · en parejas</p><h2 style="margin-top:8px">Armador de prompts</h2><p class="lead" style="margin-top:10px">Completá las cinco partes, copiá el resultado y pegalo en ChatGPT, Gemini, Copilot, Claude u otro asistente. Después, pedile al menos una mejora.</p></div>
+  <div class="pn meme"><button type="button" data-meme="contexto" aria-label="Ampliar meme"><img src="/memes/contexto.webp" alt="Meme: pedido sin contexto, respuesta sin contexto. “Haceme una clase.” Un robot muestra una hoja que dice inicio, desarrollo y fin: “¡De nada!”" loading="lazy"></button><div><h3>¿Qué le faltó al pedido?</h3><p>Digan qué datos agregarían para que la respuesta sirva en su curso. Después, armen el pedido completo.</p><p class="hint">Tocá la imagen para ampliarla.</p></div></div>
   <div class="row presets" id="presets"><span class="hint">Cargar un ejemplo:</span></div>
   <div class="pb">
     <div class="fields" id="pf"></div>
@@ -385,6 +396,7 @@ pre .hl{color:var(--lime);background:rgba(182,242,58,.1);display:inline-block;wi
     <div class="row" style="justify-content:space-between;margin-bottom:14px"><h3>Muro de prompts</h3><button class="btn" id="pshare">Compartir mi prompt en el muro</button></div>
     <div class="wall" id="w-pr"></div>
   </div>
+  <div class="pn meme"><button type="button" data-meme="fuente" aria-label="Ampliar meme"><img src="/memes/fuente.webp" alt="Meme: la IA nunca duda. Un robot dice “San Martín cruzó los Andes en 1987, en colectivo. Fuente: confiá”. Por eso dudamos nosotros." loading="lazy"></button><div><h3>Suena convincente, pero es falso</h3><p>¿Cómo comprobarían un dato que les da la IA antes de llevarlo al aula?</p><p class="hint">Tocá la imagen para ampliarla.</p></div></div>
   <div class="pn">
     <h3 style="margin-bottom:12px">Antes de llevarlo al aula</h3>
     <div class="list" id="rev"></div>
@@ -478,6 +490,7 @@ pre .hl{color:var(--lime);background:rgba(182,242,58,.1);display:inline-block;wi
 </div>
 
 <div id="report"></div>
+<dialog id="mbig" aria-label="Meme ampliado"><img alt=""><button type="button" class="btn">Cerrar</button></dialog>
 
 <div class="ov" id="join"><form id="jf">
   <p class="kick">Formación Situada 2027 · Saber y hacer tecnológico</p>
@@ -583,6 +596,9 @@ const drawGame=()=>{
 $('#game').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[b.dataset.g]=b.dataset.o;save();drawGame();api('game',{cid:S.cid,i:+b.dataset.g,o:b.dataset.o}).catch(()=>{})});
 drawGame();
 
+/* memes */
+document.querySelectorAll('[data-meme]').forEach(b=>b.onclick=()=>{const d=$('#mbig'),i=b.querySelector('img');d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;d.showModal()});
+$('#mbig').onclick=e=>{if(e.target.tagName!=='IMG')$('#mbig').close()};
 /* recorridos y revelados */
 document.querySelectorAll('#rec button').forEach(b=>b.insertAdjacentHTML('beforeend','<span class="picked"></span>'));
 $('#rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.g)return;const mine=V?.groups?.[S.g]?.rec;api('group',{g:S.g,field:'rec',value:mine===b.dataset.r?'':b.dataset.r}).catch(()=>{})});
